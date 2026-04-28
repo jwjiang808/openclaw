@@ -1,0 +1,86 @@
+{
+  "id": "deep-agents",
+  "name": "Deep Agents",
+  "description": "Production-ready intelligent agent architecture with MemoryManager, Dreamer evolution engine, TaskManager, and AgentOrchestrator for autonomous planning, task decomposition, and self-evolution via file-backed memory.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": { "type": "boolean" },
+      "workspaceDir": {
+        "type": "string",
+        "description": "Workspace directory for memory and plan files. Defaults to agent workspace."
+      },
+      "dreamer": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "cronExpr": {
+            "type": "string",
+            "description": "Cron expression for dreaming sweep. Default: 0 3 * * * (3am daily)."
+          },
+          "timezone": { "type": "string" },
+          "lookbackDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Number of past daily logs to read during each dreaming sweep."
+          },
+          "model": {
+            "type": "string",
+            "description": "Provider/model for the dreaming distillation step."
+          },
+          "timeoutMs": { "type": "integer", "minimum": 5000 }
+        }
+      },
+      "orchestrator": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "defaultModel": { "type": "string" },
+          "timeoutMs": { "type": "integer", "minimum": 5000 },
+          "maxConcurrentSubagents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": {
+      "label": "Enable Deep Agents",
+      "help": "Globally enable or disable the deep-agents plugin."
+    },
+    "workspaceDir": {
+      "label": "Workspace Directory",
+      "help": "Path used for memory/YYYY-MM-DD.md, MEMORY.md, PLAN.md and DREAMS.md files."
+    },
+    "dreamer.enabled": {
+      "label": "Enable Dreaming",
+      "help": "Run the background dreaming sweep to compact short-term logs into long-term memory."
+    },
+    "dreamer.cronExpr": {
+      "label": "Dreaming Schedule",
+      "help": "Cron expression controlling when the dreaming sweep runs."
+    },
+    "dreamer.lookbackDays": {
+      "label": "Lookback Days",
+      "help": "How many past daily logs the dreaming sweep reads."
+    },
+    "dreamer.model": {
+      "label": "Dreaming Model",
+      "help": "Provider/model used for the LLM distillation step in the dreaming sweep."
+    },
+    "orchestrator.defaultModel": {
+      "label": "Default Orchestrator Model",
+      "help": "Provider/model used for subagent runs when no explicit model is given."
+    },
+    "orchestrator.maxConcurrentSubagents": {
+      "label": "Max Concurrent Subagents",
+      "help": "Maximum number of subagent runs the orchestrator can launch simultaneously."
+    }
+  }
+}
